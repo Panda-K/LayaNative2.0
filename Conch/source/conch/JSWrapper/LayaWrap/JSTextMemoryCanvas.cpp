@@ -157,12 +157,12 @@ namespace laya
         {
             LOGW("JSMemoryCanvas::measureText 没有设置FontInfo");
             JSObjectSetProperty(ctx, obj, JSStringCreateWithUTF8CString("width"), JSValueMakeNumber(ctx, width), kJSPropertyAttributeNone, nullptr);
-            JSObjectSetProperty(ctx, obj, JSStringCreateWithUTF8CString("height"), JSValueMakeNumber(ctx, height), kJSPropertyAttributeNone, nullptr);
+            //JSObjectSetProperty(ctx, obj, JSStringCreateWithUTF8CString("height"), JSValueMakeNumber(ctx, height), kJSPropertyAttributeNone, nullptr);
             return obj;
         }
         m_pFreeTypeRender->measureChar(unicode, m_pCurrentFontInfo, width, height);
         JSObjectSetProperty(ctx, obj, JSStringCreateWithUTF8CString("width"), JSValueMakeNumber(ctx, width), kJSPropertyAttributeNone, nullptr);
-        JSObjectSetProperty(ctx, obj, JSStringCreateWithUTF8CString("height"), JSValueMakeNumber(ctx, height), kJSPropertyAttributeNone, nullptr);
+        //JSObjectSetProperty(ctx, obj, JSStringCreateWithUTF8CString("height"), JSValueMakeNumber(ctx, height), kJSPropertyAttributeNone, nullptr);
 #elif JS_V8
         Isolate* iso = Isolate::GetCurrent();
         Local<Context> context = iso->GetCurrentContext();
@@ -172,12 +172,12 @@ namespace laya
         {
             LOGW("JSMemoryCanvas::measureText 没有设置FontInfo");
             obj->Set(context, String::NewFromUtf8(iso, "width").ToLocalChecked(), Number::New(iso, 0));
-            obj->Set(context, String::NewFromUtf8(iso, "height").ToLocalChecked(), Number::New(iso, 0));
+            //obj->Set(context, String::NewFromUtf8(iso, "height").ToLocalChecked(), Number::New(iso, 0));
             return obj;
         }
         m_pFreeTypeRender->measureChar(unicode, m_pCurrentFontInfo, width, height);
         obj->Set(context, String::NewFromUtf8(iso, "width").ToLocalChecked(), Number::New(iso, width));
-        obj->Set(context, String::NewFromUtf8(iso, "height").ToLocalChecked(), Number::New(iso, height));
+        //obj->Set(context, String::NewFromUtf8(iso, "height").ToLocalChecked(), Number::New(iso, height));
 #elif JS_JSVM
         AutoHandleScope scope;
         JSVM_Value obj;
@@ -191,14 +191,14 @@ namespace laya
         {
             LOGW("JSMemoryCanvas::measureText 没有设置FontInfo");
             JSVM_API_CALL(status, env, OH_JSVM_CreateUint32(env, 0, &js_width));
-            JSVM_API_CALL(status, env, OH_JSVM_CreateUint32(env, 0, &js_height));
+            //JSVM_API_CALL(status, env, OH_JSVM_CreateUint32(env, 0, &js_height));
         } else {
             m_pFreeTypeRender->measureChar(unicode, m_pCurrentFontInfo, width, height);
             JSVM_API_CALL(status, env, OH_JSVM_CreateUint32(env, width, &js_width));
-            JSVM_API_CALL(status, env, OH_JSVM_CreateUint32(env, height, &js_height));
+            //JSVM_API_CALL(status, env, OH_JSVM_CreateUint32(env, height, &js_height));
         }
         JSVM_API_CALL(status, env, OH_JSVM_SetNamedProperty(env, obj, "width", js_width));
-        JSVM_API_CALL(status, env, OH_JSVM_SetNamedProperty(env, obj, "height", js_height));
+        //JSVM_API_CALL(status, env, OH_JSVM_SetNamedProperty(env, obj, "height", js_height));
 #endif
         return obj;
     }

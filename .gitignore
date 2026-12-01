@@ -41,3 +41,5 @@ liblaya.so
 *.bc
 Conch/build/build
 
+/.workbuddy
+/Conch/build/conch/proj.android_studio/obj

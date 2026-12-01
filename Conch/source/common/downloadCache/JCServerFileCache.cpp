@@ -402,7 +402,8 @@ namespace laya
 		if( buf[len-1]=='\\') buf[len-1]='/';
 		else if(buf[len-1]!='/')strcat(buf,"/");
 		m_strWebBase = buf;
-		JCCachedFileSys::typeChkSum appurlchk = m_FileSys.hashRaw(p_pszWebBase);
+		// JCCachedFileSys::typeChkSum appurlchk = m_FileSys.hashRaw(p_pszWebBase);
+		JCCachedFileSys::typeChkSum appurlchk = m_FileSys.hashRaw("native");
 		sprintf(buf,"%08x", appurlchk);
 		m_strAppPath = buf;
 
@@ -431,7 +432,8 @@ namespace laya
 			if(global_onCreateFileError)
 				global_onCreateFileError();
 		}
-		std::string tmpWebBase = m_strWebBase;
+		// std::string tmpWebBase = m_strWebBase;
+		std::string tmpWebBase = "native";
 		if(tmpWebBase[tmpWebBase.length()-1]=='/' || tmpWebBase[tmpWebBase.length()-1]=='\\'){
 			tmpWebBase = tmpWebBase.substr(0,tmpWebBase.length()-1);
 		}
