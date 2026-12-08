@@ -129,10 +129,19 @@
     float height = pResolution->y;   //  当前高的点
     float realWidth = pView.frame.size.width;
     float realHeight = pView.frame.size.height;
-    int nKbHeight = height == realHeight ? kbSize.height:kbSize.width;
+    int nKbHeight = kbSize.height;
+    float tmpHeight = MIN(width, height);
+    int orientation = [conchConfig GetInstance]->m_nOrientationType;
+    if (orientation == UIInterfaceOrientationMaskPortrait ||
+        orientation == UIInterfaceOrientationMaskPortraitUpsideDown ||
+        orientation == (UIInterfaceOrientationMaskPortrait | UIInterfaceOrientationMaskPortraitUpsideDown))
+    {
+        tmpHeight = MAX(width, height);
+    }
     int nOffset = 0;
-    if( (height*m_fRetinaValue - m_nEditBoxPosY)< nKbHeight*m_fRetinaValue){
-        nOffset = (height - m_nEditBoxPosY/m_fRetinaValue) - nKbHeight-5;
+    if( (tmpHeight*m_fRetinaValue - m_nEditBoxPosY)< nKbHeight*m_fRetinaValue){
+        nOffset = (tmpHeight - m_nEditBoxPosY/m_fRetinaValue) - nKbHeight - 5;
+        
         float fIOSVersion = [conchRuntime GetIOSConchRuntime]->m_fIOSVersion;
         if( (m_orient == UIDeviceOrientationLandscapeLeft||
              m_orient == UIDeviceOrientationPortraitUpsideDown||
@@ -142,9 +151,9 @@
             nOffset*=-1;
         
         [conchRuntime GetIOSConchRuntime]->m_nGLViewOffset = nOffset;
-        int xOffset = width == realWidth ? 0 :nOffset;
-        int yOffset = height == realHeight ? nOffset: 0;
-        CGRect rect = CGRectMake( xOffset,yOffset, realWidth, realHeight );
+//        int xOffset = width == realWidth ? 0 :nOffset;
+//        int yOffset = height == realHeight ? nOffset: 0;
+        CGRect rect = CGRectMake( 0,nOffset, realWidth, realHeight );
         pView.frame = rect;
     }
 }
